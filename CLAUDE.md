@@ -38,7 +38,7 @@ python3 gsc_analytics.py export       # экспорт в JSON
 **Что можно добавить:** URL Inspection (проверка индексации), сравнение периодов, управление сайтмапами.
 
 # Яндекс.Вебмастер API
-Доступ через OAuth токен. Токен в `yandex-credentials.json` истёк (403 INVALID_OAUTH_TOKEN на 08.12.2026): перед работой получить новый.
+Доступ через OAuth токен в `yandex-credentials.json`, годен до ~06.06.2027. Истёк (403 INVALID_OAUTH_TOKEN) → новый через Safari, где вход в Яндекс уже выполнен: `oauth.yandex.ru/authorize?response_type=code&client_id=<из файла>` вкладкой через `~/Desktop/Otto/komandirovki/avia/lib/safari.mjs`, код со страницы verification_code обменять на `oauth.yandex.ru/token`.
 - Credentials: `yandex-credentials.json` (в .gitignore)
 - Скрипт: `yandex_webmaster.py`
 - Host ID: `https:dinamika-cargo.ru:443`
