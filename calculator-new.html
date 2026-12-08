@@ -1041,7 +1041,10 @@
             page: window.location.href
           }),
           keepalive: true
-        }).catch(err => console.log('Lead send error:', err))
+        }).then(async resp => {
+          const result = await resp.json().catch(() => ({ ok: resp.ok }))
+          if (!resp.ok || !result.ok) throw new Error('lead endpoint failed: ' + resp.status)
+        })
       }
 
       /**
@@ -1735,17 +1738,20 @@
           const payload = buildRequestPayload({ mode, inn, phone })
           $('#requestSubmit').prop('disabled', true).text('Отправляем...')
 
-          // Отправляем в Telegram
-          sendToTelegram(payload)
-
-          // Показываем успех
-          $('#requestSubmit').text('Отправлено!')
-          setTimeout(() => {
-            const modal = bootstrap.Modal.getInstance(document.getElementById('requestModal'))
-            modal && modal.hide()
+          // Успех показываем только после ответа сервиса, иначе заявка теряется молча
+          sendToTelegram(payload).then(() => {
+            $('#requestSubmit').text('Отправлено!')
+            setTimeout(() => {
+              const modal = bootstrap.Modal.getInstance(document.getElementById('requestModal'))
+              modal && modal.hide()
+              $('#requestSubmit').prop('disabled', false).text('Отправить заявку')
+              $('#requestForm')[0].reset()
+            }, 800)
+          }).catch(err => {
+            console.error('Lead send error:', err)
+            $('#requestError').show().text('Не удалось отправить заявку. Позвоните нам: 8-800-707-29-36')
             $('#requestSubmit').prop('disabled', false).text('Отправить заявку')
-            $('#requestForm')[0].reset()
-          }, 800)
+          })
         })
 
         // Open modal helper
