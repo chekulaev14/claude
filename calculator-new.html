@@ -1031,7 +1031,7 @@
 
         // Отправляем на сервер (он шлёт в Telegram и на почту, всё логирует).
         // Токен бота и SMTP-пароль живут только на сервере, в публичный код не попадают.
-        fetch('https://agentiks.ru/dinamika/api/lead', {
+        return fetch('https://agentiks.ru/dinamika/api/lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
