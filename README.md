@@ -18,7 +18,7 @@
 - Формы на сайте: `assets/js/forms-handler.js` (все callback), `thank-you.html` (дополнение), `calculator-new.html` (калькулятор).
 
 **Проверка форм:** `python3 audit_forms.py` — статический аудит всех форм (отправка в сервис, поле телефона, нет ли старого токена/Web3Forms). Прогонять после правок форм.
-- Живая проверка: заявка с телефоном `+7 000 000-00-00` и `?utm_source=TEST` в адресе, итог в `logs/<дата>.log` сервиса (`submit.done`, telegram/mail). Виды: callback (главная), detailed (главная), calculator (нужен выбор машины, иначе кнопки расчёта нет), additional (`thank-you.html`).
+- Живая проверка: заявка с телефоном `+7 000 000-00-00` и `?utm_source=TEST` в адресе, итог в `logs/<дата>.log` сервиса (`submit.done`, telegram/mail). Виды: callback (главная), detailed (главная), calculator (нужен выбор машины, иначе кнопки расчёта нет), additional (`thank-you.html`). Без настоящей заявки: в Playwright подменить ответ `**/dinamika/api/lead` (`route.fulfill` с `Access-Control-Allow-Origin: *`, OPTIONS тоже), правку страницы до выкладки проверять на домене сайта, отдав локальный файл тем же `route` вместо живого HTML.
 - Метрика: счётчик 103783702 на аккаунте Петра, ключ `DINAMIKA_METRIKA_TOKEN` в `~/.env.global` (`YANDEX_METRIKA_TOKEN` там от ventklimate, к сайту не подходит). Своих целей в коде нет. Цель «Формы» (505660607) = нажатие «Отправить», не доставка; метрика `goal505660607visits` сходится с заявками в логах сервиса (+20% лишних). Цель «Заявка» (thank-you.html) для подсчёта не годится: на страницу заходят напрямую.
 
 ## SEO-аналитика и генерация
