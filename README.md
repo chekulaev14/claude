@@ -13,7 +13,7 @@
 Формы НЕ шлют напрямую в Telegram — раньше так было, токен светился в публичном коде, а почта терялась через Web3Forms. Сейчас:
 - Все формы → `POST https://agentiks.ru/dinamika/api/lead` → сервис на VPS → Telegram + почта kontekst-rt@yandex.ru + лог каждой заявки.
 - Токен бота и SMTP-пароль живут только на сервере (`/home/deploy/dinamika-forms/.env`), в публичный код не попадают.
-- Сервис: pm2 `dinamika-forms`, порт 3100. Логи: `pm2 logs dinamika-forms` или `/home/deploy/dinamika-forms/logs/`.
+- Сервис: pm2 root `dinamika-forms` (под pm2-watchdog Отто), порт 3100. Логи: `sudo pm2 logs dinamika-forms` или `/home/deploy/dinamika-forms/logs/`.
 - Подробно — README в папке сервиса на VPS: `/home/deploy/dinamika-forms/README.md`.
 - Формы на сайте: `assets/js/forms-handler.js` (все callback), `thank-you.html` (дополнение), `calculator-new.html` (калькулятор).
 
