@@ -627,6 +627,7 @@
       pointer-events: none;
     }
   </style>
+    <script src="/assets/js/visit.js" defer></script>
 </head>
 <body>
   <div class="container-fluid">
@@ -1039,7 +1040,7 @@
             formType: 'calculator',
             messageText: message,
             page: window.location.href,
-            landingPage: sessionStorage.getItem('dc_landing') || window.location.href
+            ...(window.dcVisit ? window.dcVisit() : {})
           }),
           keepalive: true
         }).then(async resp => {

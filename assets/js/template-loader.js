@@ -1,7 +1,7 @@
 // Template Loader - загружает header и footer на все страницы
 
-// Страница входа: первая страница визита во вкладке, уходит в каждую заявку (landingPage)
-try { if (!sessionStorage.getItem('dc_landing')) sessionStorage.setItem('dc_landing', location.href); } catch (e) {}
+// Визит посетителя для заявок (window.dcVisit): грузим отсюда, т.к. этот скрипт есть на всех страницах
+(function () { var s = document.createElement('script'); s.src = '/assets/js/visit.js'; document.head.appendChild(s); })();
 
 class TemplateLoader {
     constructor() {
@@ -124,10 +124,10 @@ class TemplateLoader {
                 phone: phone.value,
                 formType: 'exit-popup',
                 page: window.location.href,
-                landingPage: sessionStorage.getItem('dc_landing') || window.location.href,
                 utmKeyword: urlParams.get('utm_term') || undefined,
                 utmSource: urlParams.get('utm_source') || undefined,
-                utmCampaign: urlParams.get('utm_campaign') || undefined
+                utmCampaign: urlParams.get('utm_campaign') || undefined,
+                ...(window.dcVisit ? window.dcVisit() : {})
             };
 
             // Автопереход на подробную форму — открываем СРАЗУ в жесте клика,
