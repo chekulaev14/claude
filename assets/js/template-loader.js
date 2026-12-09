@@ -1,4 +1,8 @@
 // Template Loader - загружает header и footer на все страницы
+
+// Страница входа: первая страница визита во вкладке, уходит в каждую заявку (landingPage)
+try { if (!sessionStorage.getItem('dc_landing')) sessionStorage.setItem('dc_landing', location.href); } catch (e) {}
+
 class TemplateLoader {
     constructor() {
         this.init();
@@ -120,6 +124,7 @@ class TemplateLoader {
                 phone: phone.value,
                 formType: 'exit-popup',
                 page: window.location.href,
+                landingPage: sessionStorage.getItem('dc_landing') || window.location.href,
                 utmKeyword: urlParams.get('utm_term') || undefined,
                 utmSource: urlParams.get('utm_source') || undefined,
                 utmCampaign: urlParams.get('utm_campaign') || undefined

@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Добавляем адрес страницы для контекста заявки
             data.page = window.location.href;
+            data.landingPage = sessionStorage.getItem('dc_landing') || window.location.href;
 
             // Отправляем заявку на сервер (он сам шлёт в Telegram и на почту, всё логирует)
             const resp = await fetch(LEAD_ENDPOINT, {

@@ -1038,7 +1038,8 @@
             phone: data.phone,
             formType: 'calculator',
             messageText: message,
-            page: window.location.href
+            page: window.location.href,
+            landingPage: sessionStorage.getItem('dc_landing') || window.location.href
           }),
           keepalive: true
         }).then(async resp => {
