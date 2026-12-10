@@ -35,6 +35,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Поле-ловушка от ботов: человек его не видит, бот заполняет; сервис такие заявки не пересылает
+    document.querySelectorAll('form').forEach(function (form) {
+        if (form.querySelector('input[name="website"]')) return;
+        const trap = document.createElement('div');
+        trap.setAttribute('aria-hidden', 'true');
+        trap.style.cssText = 'position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden';
+        trap.innerHTML = '<input type="text" name="website" tabindex="-1" autocomplete="off">';
+        form.appendChild(trap);
+    });
+
     // Эндпоинт сервиса приёма заявок на VPS (Telegram + почта + логи).
     // Токен бота и SMTP-пароль живут ТОЛЬКО на сервере, в этот публичный код не попадают.
     const LEAD_ENDPOINT = 'https://agentiks.ru/dinamika/api/lead';
@@ -70,6 +80,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 phone: phone,
                 formType: formType
             };
+            const trapInput = form.querySelector('input[name="website"]');
+            if (trapInput && trapInput.value) data.website = trapInput.value;
 
             // Добавляем UTM параметры если есть
             const utmTerm = urlParams.get('utm_term');

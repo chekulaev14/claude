@@ -59,6 +59,7 @@ class TemplateLoader {
     <div class="dn-popup__sub">Перезвоним за 5 минут и назовём точную цену.</div>
     <form class="dn-popup__form">
       <input type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="dn-popup__btn">Перезвоните мне</button>
       <div class="dn-popup__note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</div>
     </form>
@@ -127,6 +128,7 @@ class TemplateLoader {
                 utmKeyword: urlParams.get('utm_term') || undefined,
                 utmSource: urlParams.get('utm_source') || undefined,
                 utmCampaign: urlParams.get('utm_campaign') || undefined,
+                website: form.querySelector('input[name="website"]').value || undefined, // поле-ловушка от ботов
                 ...(window.dcVisit ? window.dcVisit() : {})
             };
 
